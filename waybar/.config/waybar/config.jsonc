@@ -1,0 +1,153 @@
+// Waybar config for Hyprland — Gruvbox Dark
+// Place at ~/.config/waybar/config
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 4,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "bluetooth",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "backlight",
+    "battery",
+    "custom/power"
+  ],
+  // ---------------- Workspaces ----------------
+  // Indicator only — no click-to-switch, fixed 1-5
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "on-click": "",
+    "all-outputs": true,
+    "persistent-workspaces": {
+      "*": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "active": "",
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5"
+    }
+  },
+  // ---------------- Clock ----------------
+  // Built-in calendar on hover, no separate app needed
+  "clock": {
+    "interval": 1,
+    "format": "󰀗  {:%H:%M}",
+    "tooltip": true,
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "format": {
+        "today": "<span color='#fabd2f'><b>{}</b></span>"
+      }
+    }
+  },
+  // ---------------- Network / Wifi ----------------
+  "network": {
+    "interface": "wlo1",
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰀒  Wired",
+    "format-disconnected": "󰁱  Disconnected",
+    "format-linked": "󱘖  {ifname} (no IP)",
+    "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\nIP: {ipaddr}/{cidr}\n󰞡 {bandwidthUpBits}  󰞤 {bandwidthDownBits}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "on-click": "nm-connection-editor"
+  },
+  // ---------------- Bluetooth ----------------
+  "bluetooth": {
+    "format": "󰂯 On",
+    "format-off": "󰂲 Off",
+    "format-disabled": "󰂲 Off",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format": "{controller_alias}\nPowered on, no devices connected",
+    "tooltip-format-connected": "{controller_alias}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": " {device_alias}",
+    "on-click": "~/.config/waybar/scripts/bt-toggle.sh",
+    "on-click-right": "blueman-manager"
+  },
+  // ---------------- Volume (sink/output) ----------------
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰖁  Muted",
+    "format-icons": {
+      "headphone": "",
+      "default": [
+        ""
+      ]
+    },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol",
+    "tooltip-format": "{desc}\n{volume}%"
+  },
+  // ---------------- Microphone (source) ----------------
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": " {volume}%",
+    "format-source-muted": " Muted",
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "pavucontrol",
+    "tooltip-format": "Mic: {format_source}"
+  },
+  // ---------------- Brightness ----------------
+  "backlight": {
+    "device": "intel_backlight",
+    "format": "{icon}  {percent}%",
+    "format-icons": [
+      "󰃞",
+      "󰃝",
+      "󰃟",
+      "󰃠"
+    ],
+    "tooltip-format": "Brightness: {percent}%"
+  },
+  // ---------------- Battery ----------------
+  "battery": {
+    "interval": 10,
+    "states": {
+      "warning": 25,
+      "critical": 10
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󱐋  {capacity}%",
+    "format-plugged": "󱐋  {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁼",
+      "󰁿",
+      "󰂁",
+      "󰁹"
+    ],
+    "tooltip-format": "{timeTo}\n{power}W"
+  },
+  // ---------------- Power button ----------------
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/powermenu.sh"
+  }
+}

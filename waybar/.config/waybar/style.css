@@ -1,0 +1,121 @@
+/* ~/.config/waybar/style.css */
+@import "colors.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+#waybar>box {
+  background-color: @bg0;
+  border-radius: 10px;
+  border: 1px solid @bg2;
+  padding: 0 8px;
+}
+
+/* ---------------- Workspaces ---------------- */
+#workspaces button {
+  color: @fg4;
+  background: transparent;
+  padding: 0 6px;
+  margin: 4px 2px;
+  border-radius: 6px;
+}
+
+#workspaces button.active {
+  color: @bg0;
+  background-color: @yellow;
+  font-weight: bold;
+}
+
+/* ---------------- Shared module look ---------------- */
+#clock,
+#network,
+#bluetooth,
+#pulseaudio,
+#backlight,
+#battery,
+#custom-power {
+  color: @fg1;
+  background-color: @bg1;
+  padding: 0 10px;
+  margin: 4px 3px;
+  border-radius: 8px;
+}
+
+#clock {
+  color: @fg0;
+  font-weight: bold;
+}
+
+#network {
+  color: @blue;
+}
+
+#network.disconnected {
+  color: @red;
+}
+
+#bluetooth {
+  color: @aqua;
+}
+
+#bluetooth.off {
+  color: @gray;
+}
+
+#pulseaudio {
+  color: @green;
+}
+
+#pulseaudio.muted {
+  color: @gray;
+}
+
+#backlight {
+  color: @orange;
+}
+
+#battery {
+  color: @fg1;
+}
+
+#battery.charging {
+  color: @green;
+}
+
+#battery.warning:not(.charging) {
+  color: @yellow;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  font-weight: bold;
+}
+
+#custom-power {
+  color: @red;
+  font-size: 15px;
+  padding: 0 12px;
+}
+
+#custom-power:hover {
+  background-color: @red;
+  color: @bg0;
+}
+
+/* ---------------- Tooltip ---------------- */
+tooltip {
+  background-color: @bg1;
+  border: 1px solid @bg3;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @fg1;
+}

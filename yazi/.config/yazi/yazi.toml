@@ -1,0 +1,11 @@
+[opener]
+edit = [
+	{ run = 'hx %s', block = true, desc = "Open in Helix" },
+]
+
+[open]
+prepend_rules = [
+	{ mime = "text/*", use = "edit" },
+	{ url = "*.toml", use = "edit" },
+	{ url = "*.json", use = "edit" },
+]

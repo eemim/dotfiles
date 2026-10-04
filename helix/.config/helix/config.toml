@@ -1,0 +1,12 @@
+theme = "gruvbox_dark_hard"
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+
+# Buffers
+[keys.normal.space.b]
+f = "buffer_picker"
+w = ":write"
+q = ":buffer-close"
+Q = ":buffer-close!"

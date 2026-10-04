@@ -1,0 +1,4 @@
+# Python formatter
+[[language]]
+name = "python"
+formatter = { command = "ruff", args = ["format", "-"] }
