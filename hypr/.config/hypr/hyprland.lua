@@ -276,10 +276,11 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + X", hl.dsp.window.center())
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 2, client = 0 }))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("flatpak run com.vivaldi.Vivaldi"))
 
 -- screenshot
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
@@ -381,3 +382,23 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+local function closeAllWindows()
+    local windows = hl.get_windows()
+
+    for _,w in pairs(windows) do
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+    end
+end
+
+local function closeAllWindowsCurrentWorkspace()
+    local cws = hl.get_active_workspace()
+    local windows = hl.get_windows({ workspace = cws })
+
+    for _,w in pairs(windows) do
+        hl.dispatch(hl.dsp.window.close({ window = w }))
+    end
+end
+
+hl.bind("SUPER+BackSpace", closeAllWindowsCurrentWorkspace )
+hl.bind("SUPER+Delete", closeAllWindows )
