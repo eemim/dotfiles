@@ -1,5 +1,8 @@
 theme = "gruvbox_dark_hard"
 
+[editor]
+auto-format = false
+
 [editor.cursor-shape]
 normal = "block"
 insert = "bar"

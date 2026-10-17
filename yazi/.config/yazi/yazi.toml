@@ -1,6 +1,6 @@
 [opener]
 edit = [
-	{ run = 'hx %s', block = true, desc = "Open in Helix" },
+	{ run = 'nvim %s', block = true, desc = "Open in Neovim" },
 ]
 
 [open]

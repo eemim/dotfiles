@@ -29,7 +29,12 @@ hl.monitor({
     position = "0x0",
     scale    = "1",
 })
-
+-- hl.monitor({
+--     output = "DP-1",
+--     mode = "2560x1440@59",
+--     position = "1920x0",
+--     scale = 1,
+-- })
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -102,7 +107,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 12,
 
         border_size = 2,
 
@@ -120,7 +125,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 8,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
@@ -274,6 +279,7 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + DELETE", hl.dsp.exec_cmd("~/.config/waybar/scripts/powermenu.sh"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + X", hl.dsp.window.center())
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen_state({ action = "toggle", internal = 2, client = 0 }))
