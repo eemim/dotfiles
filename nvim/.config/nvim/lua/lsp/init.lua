@@ -8,6 +8,7 @@ M.servers = {
   "ts_ls",
   "clangd",
   "svelte",
+  "rust_analyzer",
 }
 
 function M.setup()

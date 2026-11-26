@@ -136,7 +136,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = "0xee1a1a1a", --modified to str
         },
 
         blur = {
@@ -219,6 +219,13 @@ hl.config({
     },
 })
 
+-- Browser fullscreen fix
+hl.config({
+  render = {
+    cm_auto_hdr = 0,
+  },
+})
+
 ----------------
 ----  MISC  ----
 ----------------
@@ -275,7 +282,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
-local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
+hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
@@ -348,7 +355,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 
 -- Example window rules that are useful
 
-local suppressMaximizeRule = hl.window_rule({
+hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",
     match = { class = ".*" },
@@ -389,13 +396,13 @@ hl.window_rule({
     float = true,
 })
 
-local function closeAllWindows()
-    local windows = hl.get_windows()
-
-    for _,w in pairs(windows) do
-        hl.dispatch(hl.dsp.window.close({ window = w }))
-    end
-end
+-- local function closeAllWindows()
+--     local windows = hl.get_windows()
+--
+--     for _,w in pairs(windows) do
+--         hl.dispatch(hl.dsp.window.close({ window = w }))
+--     end
+-- end
 
 local function closeAllWindowsCurrentWorkspace()
     local cws = hl.get_active_workspace()
@@ -407,4 +414,4 @@ local function closeAllWindowsCurrentWorkspace()
 end
 
 hl.bind("SUPER+BackSpace", closeAllWindowsCurrentWorkspace )
-hl.bind("SUPER+Delete", closeAllWindows )
+-- hl.bind("SUPER+Delete", closeAllWindows )

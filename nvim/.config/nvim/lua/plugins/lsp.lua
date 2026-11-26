@@ -34,6 +34,7 @@ return {
         sh = { "shfmt" },
         c = {"clang_format"},
         cpp = {"clang_format"},
+        rust = { "rustfmt", lsp_format = "fallback" },
       },
     },
   },

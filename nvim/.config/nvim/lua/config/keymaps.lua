@@ -52,6 +52,11 @@ map("n", "<leader>bf", function()
 	end)
 end, { desc = "Format current file" })
 
+-- Toggle inlay hints
+map("n", "<leader>ih", function()
+	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle inlay hints" })
+
 -- Better window navigation
 map("n", "<C-h>", "<C-w>h")
 map("n", "<C-j>", "<C-w>j")
